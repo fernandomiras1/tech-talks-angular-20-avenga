@@ -1,15 +1,23 @@
-import { Component, inject, OnInit, Signal } from '@angular/core';
+import {
+  Component,
+  computed,
+  inject,
+  OnInit,
+  signal,
+  Signal,
+} from "@angular/core";
 import {
   RickAndMortyService,
   Character,
-} from '../../services/rick-and-morty.service';
-import { CommonModule } from '@angular/common';
+} from "../../services/rick-and-morty.service";
+import { CommonModule } from "@angular/common";
+import { CharacterDetailComponent } from "../character-detail/character-detail.component";
 
 @Component({
-  selector: 'app-rick-and-morty-list',
-  templateUrl: './rick-and-morty-list.component.html',
-  styleUrls: ['./rick-and-morty-list.component.scss'],
-  imports: [CommonModule],
+  selector: "app-rick-and-morty-list",
+  templateUrl: "./rick-and-morty-list.component.html",
+  styleUrls: ["./rick-and-morty-list.component.scss"],
+  imports: [CommonModule, CharacterDetailComponent],
 })
 export class RickAndMortyListComponent implements OnInit {
   // Injects
@@ -20,8 +28,14 @@ export class RickAndMortyListComponent implements OnInit {
   readonly characters: Signal<Character[]> =
     this.rickAndMortyService.characters;
 
+  selectedId = signal<number | undefined>(undefined);
+
   // Resource
   readonly getCharactersRs = this.rickAndMortyService.getCharactersRs();
+
+  readonly selectedRs = this.rickAndMortyService.getCharacterRs(
+    this.selectedId
+  );
 
   ngOnInit(): void {
     this.rickAndMortyService.getCharacters().subscribe((data) => {
@@ -32,10 +46,22 @@ export class RickAndMortyListComponent implements OnInit {
   addCharacter() {
     const newCharacter: Character = {
       id: Date.now(),
-      name: 'Nuevo Personaje',
-      status: 'Unknown',
-      species: 'Unknown',
-      image: 'https://rickandmortyapi.com/api/character/avatar/19.jpeg',
+      name: "Nuevo Personaje",
+      status: "Unknown",
+      species: "Unknown",
+      image: "https://rickandmortyapi.com/api/character/avatar/19.jpeg",
+      type: "",
+      gender: "",
+      origin: {
+        name: "",
+        url: "",
+      },
+      location: {
+        name: "",
+        url: "",
+      },
+      episode: [],
+      url: "",
     };
     // this.characters = [newCharacter, ...this.characters];
     this.getCharactersRs.set([
@@ -49,5 +75,10 @@ export class RickAndMortyListComponent implements OnInit {
     this.getCharactersRs.set(
       (this.getCharactersRs.value() ?? []).filter((c) => c.id !== id)
     );
+  }
+
+  onSelect(id: number) {
+    console.log("%c on Select:", "background: #222; color: #bada55", id);
+    this.selectedId.set(id);
   }
 }

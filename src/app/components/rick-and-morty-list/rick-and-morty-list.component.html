@@ -17,15 +17,25 @@
     <div
       *ngFor="let character of getCharactersRs.value()"
       class="character-card"
+      (click)="onSelect(character.id)"
+      [class.selected]="selectedRs.value()?.id === character.id"
     >
       <img [src]="character.image" [alt]="character.name" width="100" />
       <div>
         <h3>{{ character.name }}</h3>
         <p>{{ character.species }} - {{ character.status }}</p>
       </div>
-      <button class="remove-btn" (click)="removeCharacter(character.id)">
+      <button
+        class="remove-btn"
+        (click)="removeCharacter(character.id); $event.stopPropagation()"
+      >
         Eliminar
       </button>
+
+      <!-- Collapse detalle dentro de la card -->
+      @if (selectedRs.value()?.id === character.id) {
+      <app-character-detail [character]="selectedRs.value()" />
+      }
     </div>
   </ng-template>
 </div>

@@ -5,9 +5,12 @@
   justify-content: flex-start;
   min-height: 80vh;
   padding: 0.5rem;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
 }
 
 .character-card {
+  cursor: pointer;
   border: 0.0625rem solid #ccc;
   border-radius: 0.4rem;
   padding: 0.4rem 0.7rem;
@@ -15,12 +18,27 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  width: 13rem;
+  width: 100%;
+  max-width: 480px; // Puedes ajustar este valor para mayor tamaño
+  min-width: 320px;
   max-width: 98vw;
   background: #fff;
   box-shadow: 0 0.08rem 0.2rem rgba(0, 0, 0, 0.04);
   font-size: 0.95rem;
   min-height: 3.5rem;
+  position: relative;
+  transition: box-shadow 0.2s;
+
+  &.selected {
+    box-shadow: 0 0 0.5rem #27ae38;
+  }
+
+  &.selected,
+  &:has(.card-detail.expanded) {
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: 6rem; // opcional, ajusta según tu diseño
+  }
 }
 
 .character-card img,
@@ -75,15 +93,15 @@
 
 .add-btn {
   margin-bottom: 1rem;
-  padding: 0.35rem 0.8rem;
-  background: #2ecc40;
+  padding: 0.18rem 0.5rem;
+  background: #101043;
   color: #fff;
   border: none;
   border-radius: 0.3rem;
   cursor: pointer;
   font-weight: bold;
   transition: background 0.2s;
-  font-size: 0.95rem;
+  font-size: 0.8rem;
 }
 .add-btn:hover {
   background: #27ae38;
@@ -91,17 +109,42 @@
 
 .remove-btn {
   margin-left: auto;
-  padding: 0.25rem 0.6rem;
+  padding: 0.12rem 0.35rem;
   background: #ff4136;
   color: #fff;
   border: none;
   border-radius: 0.3rem;
   cursor: pointer;
-  font-size: 0.85em;
+  font-size: 0.7em;
   transition: background 0.2s;
 }
 .remove-btn:hover {
   background: #c0392b;
+}
+
+.detail-skeleton {
+  width: 100%;
+  padding: 1rem 0.5rem 1rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+.skeleton-row {
+  display: flex;
+  gap: 1rem;
+}
+.skeleton-title,
+.skeleton-value {
+  height: 1.2rem;
+  border-radius: 0.3rem;
+  background: #e0e0e0;
+  animation: pulse 1.5s infinite;
+}
+.skeleton-title {
+  width: 6rem;
+}
+.skeleton-value {
+  flex: 1;
 }
 
 @media (max-width: 600px) {
@@ -135,5 +178,16 @@
   }
   100% {
     opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }

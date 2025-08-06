@@ -1,0 +1,57 @@
+.card-detail {
+  width: 100%;
+  box-sizing: border-box;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.3s ease, opacity 0.3s ease, padding 0.3s;
+
+  &.expanded {
+    max-height: 500px;
+    opacity: 1;
+  }
+
+  img {
+    width: 100%;
+    max-width: 180px;
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  .detail-table {
+    width: 100%;
+    font-size: 0.8rem;
+    border-collapse: collapse;
+    margin-top: 0.5rem;
+    background: #f8f8f8;
+    border-radius: 0.4rem;
+    overflow: hidden;
+
+    th,
+    td {
+      padding: 0.3rem;
+      text-align: left;
+    }
+    th {
+      background: #e0e0e0;
+      font-weight: 600;
+      width: 10rem;
+      color: #222;
+      font-size: 0.8rem;
+    }
+    tr:not(:last-child) td,
+    tr:not(:last-child) th {
+      border-bottom: 1px solid #e0e0e0;
+    }
+    .episodes-count {
+      display: inline-block;
+      background: #101043;
+      color: #fff;
+      border-radius: 0.7rem;
+      padding: 0.2rem 1.2rem;
+      font-size: 0.8rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+  }
+}

@@ -1,20 +1,36 @@
-import { inject, Injectable, signal } from '@angular/core';
-import { HttpClient, httpResource } from '@angular/common/http';
-import { delay, finalize, Observable, tap } from 'rxjs';
+import { inject, Injectable, Signal, signal } from "@angular/core";
+import {
+  HttpClient,
+  httpResource,
+  HttpResourceRef,
+} from "@angular/common/http";
+import { delay, finalize, Observable, tap } from "rxjs";
 
 export interface Character {
   id: number;
   name: string;
   status: string;
   species: string;
+  type: string;
+  gender: string;
+  origin: {
+    name: string;
+    url: string;
+  };
+  location: {
+    name: string;
+    url: string;
+  };
   image: string;
+  episode: string[];
+  url: string;
 }
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: "root",
 })
 export class RickAndMortyService {
-  private apiUrl = 'https://rickandmortyapi.com/api/character/?page=1';
+  private apiUrl = "https://rickandmortyapi.com/api/character";
   readonly http = inject(HttpClient);
 
   private _loading = signal(false);
@@ -40,6 +56,16 @@ export class RickAndMortyService {
       parse: (value: unknown) => {
         const apiResponse = value as { results: Character[] };
         return apiResponse?.results ?? [];
+      },
+    });
+  }
+
+  getCharacterRs(id: Signal<number | undefined>) {
+    return httpResource(() => (id() ? `${this.apiUrl}/${id()}` : undefined), {
+      defaultValue: undefined,
+      parse: (value: unknown) => {
+        const apiResponse = value as Character;
+        return apiResponse ?? undefined;
       },
     });
   }

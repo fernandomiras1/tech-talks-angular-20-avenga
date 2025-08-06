@@ -1,0 +1,46 @@
+@if (character()) {
+<div class="card-detail expanded">
+  <table class="detail-table" width="100%">
+    <tr>
+      <th>ID</th>
+      <td>{{ character()?.id }}</td>
+    </tr>
+    <tr>
+      <th>Nombre</th>
+      <td>{{ character()?.name }}</td>
+    </tr>
+    <tr>
+      <th>Status</th>
+      <td>{{ character()?.status }}</td>
+    </tr>
+    <tr>
+      <th>Especie</th>
+      <td>{{ character()?.species }}</td>
+    </tr>
+    <tr *ngIf="character()?.type">
+      <th>Tipo</th>
+      <td>{{ character()?.type }}</td>
+    </tr>
+    <tr>
+      <th>Género</th>
+      <td>{{ character()?.gender }}</td>
+    </tr>
+    <tr>
+      <th>Origen</th>
+      <td>{{ character()?.origin?.name }}</td>
+    </tr>
+    <tr>
+      <th>Ubicación</th>
+      <td>{{ character()?.location?.name }}</td>
+    </tr>
+    <tr>
+      <th>Episodios</th>
+      <td>
+        <span class="episodes-count">
+          {{ character()?.episode?.length }}
+        </span>
+      </td>
+    </tr>
+  </table>
+</div>
+}
