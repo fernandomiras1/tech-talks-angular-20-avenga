@@ -1,0 +1,31 @@
+<div class="container">
+  <button class="add-btn" (click)="addCharacter()">Agregar personaje</button>
+  <!-- 1er <ng-container *ngIf="loading(); else list">-->
+  <ng-container *ngIf="getCharactersRs.isLoading(); else list">
+    <div
+      *ngFor="let skeleton of [].constructor(10)"
+      class="character-card skeleton"
+    >
+      <div class="avatar-skeleton"></div>
+      <div class="text-skeleton title"></div>
+      <div class="text-skeleton desc"></div>
+    </div>
+  </ng-container>
+
+  <ng-template #list>
+    <!-- 1er :  *ngFor="let character of characters()" -->
+    <div
+      *ngFor="let character of getCharactersRs.value()"
+      class="character-card"
+    >
+      <img [src]="character.image" [alt]="character.name" width="100" />
+      <div>
+        <h3>{{ character.name }}</h3>
+        <p>{{ character.species }} - {{ character.status }}</p>
+      </div>
+      <button class="remove-btn" (click)="removeCharacter(character.id)">
+        Eliminar
+      </button>
+    </div>
+  </ng-template>
+</div>
