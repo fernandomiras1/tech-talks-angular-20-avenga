@@ -12,12 +12,17 @@ import {
 } from "../../services/rick-and-morty.service";
 import { CommonModule } from "@angular/common";
 import { CharacterDetailComponent } from "../character-detail/character-detail.component";
+import { RickAndMortyPickerComponent } from "../rick-and-morty-picker/rick-and-morty-picker.component";
 
 @Component({
   selector: "app-rick-and-morty-list",
   templateUrl: "./rick-and-morty-list.component.html",
   styleUrls: ["./rick-and-morty-list.component.scss"],
-  imports: [CommonModule, CharacterDetailComponent],
+  imports: [
+    CommonModule,
+    CharacterDetailComponent,
+    RickAndMortyPickerComponent,
+  ],
 })
 export class RickAndMortyListComponent implements OnInit {
   // Injects
